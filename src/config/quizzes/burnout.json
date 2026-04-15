@@ -1,0 +1,810 @@
+{
+  "slug": "burnout",
+  "meta": {
+    "title": "Burnout Quiz",
+    "description": "A structured plan to cut through the noise and take back control",
+    "ogImage": "/images/og/burnout.png"
+  },
+  "settings": {
+    "progressStepTypes": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "showProgressOn": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "hideBackOn": [
+      "loading",
+      "email-capture",
+      "name_capture",
+      "paywall"
+    ],
+    "analyticsPrefix": "burnout"
+  },
+  "steps": [
+    {
+      "type": "single-select",
+      "id": "age",
+      "question": "How old are you?",
+      "options": [
+        {
+          "label": "18-29",
+          "value": "18-29"
+        },
+        {
+          "label": "30-44",
+          "value": "30-44"
+        },
+        {
+          "label": "45-54",
+          "value": "45-54"
+        },
+        {
+          "label": "55+",
+          "value": "55+"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "social_proof",
+      "heading": "2,000,000+ men are already rebuilding",
+      "body": "They stopped waiting and started taking back control. One structured day at a time.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "q1_tired",
+      "question": "Do you wake up already running on empty — before the day even starts?",
+      "options": [
+        {
+          "label": "Most days",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "Some days",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Rarely",
+          "value": "rarely",
+          "icon": "Snowflake"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q2_procrastinate",
+      "question": "Do you wait until the last minute — then scramble to catch up?",
+      "options": [
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Ban"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q3_focus",
+      "question": "How fast does your focus break?",
+      "options": [
+        {
+          "label": "Almost instantly",
+          "value": "very_hard",
+          "icon": "Frown"
+        },
+        {
+          "label": "I drift after a while",
+          "value": "sometimes_drift",
+          "icon": "Waves"
+        },
+        {
+          "label": "Rarely lose it",
+          "value": "rarely",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "I stay locked in",
+          "value": "locked_in",
+          "icon": "Target"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q4_overwhelmed",
+      "question": "When was the last time you felt on top of your day?",
+      "options": [
+        {
+          "label": "Can't remember",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "It comes and goes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "I handle it fine",
+          "value": "rarely",
+          "icon": "Snowflake"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q5_mood_swings",
+      "question": "How often does your mood flip without warning?",
+      "options": [
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "Zap"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Rarely",
+          "value": "rarely",
+          "icon": "Snowflake"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q6_harmony",
+      "question": "Do you feel solid — with yourself and the people around you?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Heart"
+        },
+        {
+          "label": "Partly",
+          "value": "somewhat",
+          "icon": "Meh"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "HeartCrack"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "q7_emotions",
+      "statement": "I can't clearly name what's going on inside me",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Strongly disagree",
+      "maxLabel": "Strongly agree"
+    },
+    {
+      "type": "likert",
+      "id": "q8_overwhelmed_tasks",
+      "statement": "The list of things I need to handle keeps growing and nothing gets done",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Strongly disagree",
+      "maxLabel": "Strongly agree"
+    },
+    {
+      "type": "likert",
+      "id": "q9_decisions",
+      "statement": "I freeze when a decision needs to be made",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Strongly disagree",
+      "maxLabel": "Strongly agree"
+    },
+    {
+      "type": "likert",
+      "id": "q10_fear_failing",
+      "statement": "Fear of failing keeps me from going after what I want",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Strongly disagree",
+      "maxLabel": "Strongly agree"
+    },
+    {
+      "type": "single-select",
+      "id": "q11_compliments",
+      "question": "When someone respects your work, do you actually believe them?",
+      "options": [
+        {
+          "label": "Almost never",
+          "value": "almost_never",
+          "icon": "EyeOff"
+        },
+        {
+          "label": "Depends who it is",
+          "value": "depends",
+          "icon": "HelpCircle"
+        },
+        {
+          "label": "Yeah, I own it",
+          "value": "owns_it",
+          "icon": "ThumbsUp"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q12_insecure_talking",
+      "question": "Do you hold back when talking to people — even when you know what to say?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "ShieldOff"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "Shield"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q13_overthink_partner",
+      "question": "Do you catch yourself overanalyzing what the people around you do or say?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Brain"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "Ban"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q14_others_first",
+      "question": "How often do you handle everyone else's problems while yours pile up?",
+      "options": [
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Hand"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q15_motivation",
+      "question": "When was the last time you felt fully locked in and driven?",
+      "options": [
+        {
+          "label": "A few weeks ago",
+          "value": "few_weeks",
+          "icon": "Clock"
+        },
+        {
+          "label": "Less than a year ago",
+          "value": "less_year",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Over a year ago",
+          "value": "more_year",
+          "icon": "Frown"
+        },
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "BatteryLow"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q16_wellbeing_areas",
+      "question": "What's dragging you down the most right now? Pick everything that hits.",
+      "options": [
+        {
+          "label": "No energy",
+          "value": "low_energy",
+          "icon": "BatteryLow"
+        },
+        {
+          "label": "Constant pressure",
+          "value": "constant_worry",
+          "icon": "Brain"
+        },
+        {
+          "label": "Burned out",
+          "value": "emotional_exhaustion",
+          "icon": "HeartCrack"
+        },
+        {
+          "label": "Overthinking",
+          "value": "overthinking",
+          "icon": "Grip"
+        },
+        {
+          "label": "Short fuse",
+          "value": "irritability",
+          "icon": "Angry"
+        },
+        {
+          "label": "I'm good",
+          "value": "totally_fine",
+          "icon": "Smile"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q17_morning_routine",
+      "question": "First thing you do after waking up?",
+      "options": [
+        {
+          "label": "Grab my phone",
+          "value": "phone",
+          "icon": "Tv"
+        },
+        {
+          "label": "Make coffee",
+          "value": "coffee",
+          "icon": "UtensilsCrossed"
+        },
+        {
+          "label": "Shower & get ready",
+          "value": "teeth_shower",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "Other",
+          "value": "other",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q18_physical_activity",
+      "question": "How many hours of training do you get in a typical week?",
+      "options": [
+        {
+          "label": "0-2 hours",
+          "value": "0-2",
+          "icon": "Minus"
+        },
+        {
+          "label": "3-5 hours",
+          "value": "3-5",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "6-8 hours",
+          "value": "6-8",
+          "icon": "Zap"
+        },
+        {
+          "label": "More than 8 hours",
+          "value": "8+",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q19_bad_habits",
+      "question": "Which patterns are holding you back right now? Pick everything that hits.",
+      "options": [
+        {
+          "label": "Always running late",
+          "value": "being_late",
+          "icon": "Clock"
+        },
+        {
+          "label": "Second-guessing myself",
+          "value": "self_doubt",
+          "icon": "EyeOff"
+        },
+        {
+          "label": "Doomscrolling",
+          "value": "social_media",
+          "icon": "Tv"
+        },
+        {
+          "label": "Junk food / sugar",
+          "value": "junk_food",
+          "icon": "Candy"
+        },
+        {
+          "label": "Bad sleep",
+          "value": "losing_sleep",
+          "icon": "Moon"
+        },
+        {
+          "label": "Skipping workouts",
+          "value": "skipping_workouts",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Binge-watching",
+          "value": "binge_watching",
+          "icon": "Gamepad2"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q20_sleep",
+      "question": "What's broken about your sleep right now?",
+      "options": [
+        {
+          "label": "Wake up already drained",
+          "value": "waking_tired",
+          "icon": "BatteryLow"
+        },
+        {
+          "label": "Keep waking up at night",
+          "value": "waking_night",
+          "icon": "Moon"
+        },
+        {
+          "label": "Sleep quality is garbage",
+          "value": "reduced_quality",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Can't fall asleep",
+          "value": "hard_falling_asleep",
+          "icon": "Clock"
+        },
+        {
+          "label": "Wake up way too early",
+          "value": "waking_early",
+          "icon": "Sunrise"
+        },
+        {
+          "label": "My sleep is solid",
+          "value": "sleep_well",
+          "icon": "BedDouble"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q21_struggles",
+      "question": "What's been adding the most pressure lately?",
+      "options": [
+        {
+          "label": "Family or relationship",
+          "value": "family_relationship",
+          "icon": "Users"
+        },
+        {
+          "label": "Things outside my control",
+          "value": "external",
+          "icon": "Globe"
+        },
+        {
+          "label": "How I look",
+          "value": "appearance",
+          "icon": "Eye"
+        },
+        {
+          "label": "Sleep problems",
+          "value": "sleep_issues",
+          "icon": "Moon"
+        },
+        {
+          "label": "Work stress",
+          "value": "job_stress",
+          "icon": "Briefcase"
+        },
+        {
+          "label": "Other",
+          "value": "other",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q22_improvements",
+      "question": "To operate at a higher level, what do you need more of?",
+      "options": [
+        {
+          "label": "Composure",
+          "value": "calm",
+          "icon": "Leaf"
+        },
+        {
+          "label": "Focus",
+          "value": "focus",
+          "icon": "Target"
+        },
+        {
+          "label": "Discipline",
+          "value": "willpower",
+          "icon": "Shield"
+        },
+        {
+          "label": "Energy",
+          "value": "energy",
+          "icon": "Zap"
+        },
+        {
+          "label": "Mental toughness",
+          "value": "inner_strength",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Other",
+          "value": "other",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "q23_plan_goals",
+      "question": "What should your plan fix first?",
+      "options": [
+        {
+          "label": "Kill the self-doubt",
+          "value": "stop_doubting",
+          "icon": "ShieldOff"
+        },
+        {
+          "label": "Build mental toughness",
+          "value": "emotional_toughness",
+          "icon": "HeartPulse"
+        },
+        {
+          "label": "Set targets and hit them",
+          "value": "set_hit_goals",
+          "icon": "Target"
+        },
+        {
+          "label": "Stop the overthinking loop",
+          "value": "stop_overthinking",
+          "icon": "Brain"
+        },
+        {
+          "label": "Learn to trust people",
+          "value": "trust_people",
+          "icon": "Handshake"
+        },
+        {
+          "label": "Lock in a daily routine",
+          "value": "fix_routine",
+          "icon": "RefreshCw"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "science",
+      "heading": "Built on research-backed systems",
+      "body": "Built on evidence-based behavioral frameworks — designed for action, not theory.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "q24_behavioral_techniques",
+      "question": "How familiar are you with structured methods for changing habits and performance?",
+      "options": [
+        {
+          "label": "Never heard of them",
+          "value": "nothing",
+          "icon": "CircleX"
+        },
+        {
+          "label": "Know the basics",
+          "value": "not_much",
+          "icon": "Glasses"
+        },
+        {
+          "label": "I've used them",
+          "value": "a_lot",
+          "icon": "BookOpen"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "q25_specialist",
+      "question": "Has anyone ever told you to work on your stress, focus, or emotional control?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "expert",
+      "heading": "Your plan gets built by our team",
+      "body": "Our specialists use a cognitive-behavioral framework (Thoughts → Patterns → Actions) to build a daily structure tailored to your answers. No fluff — just what works.",
+      "variant": "expert",
+      "expertName": "Dr. Elena V.",
+      "expertTitle": "Professor of Cognitive & Occupational Psychology",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "interstitial",
+      "id": "community",
+      "heading": "2,000,000+ men are already on this",
+      "body": "Men worldwide are using this plan to rebuild structure, cut the noise, and take back control of their day.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "q26_daily_goal",
+      "question": "How much time per day can you commit to getting back on track?",
+      "options": [
+        {
+          "label": "5 min/day",
+          "value": "5",
+          "icon": "Clock"
+        },
+        {
+          "label": "10 min/day",
+          "value": "10",
+          "icon": "Sunrise"
+        },
+        {
+          "label": "15 min/day",
+          "value": "15",
+          "icon": "Zap"
+        },
+        {
+          "label": "20 min/day",
+          "value": "20",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "text-input",
+      "id": "name_capture",
+      "question": "What should we call you?",
+      "placeholder": "Your first name",
+      "validation": {
+        "required": true,
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    {
+      "type": "email-capture",
+      "id": "email_capture",
+      "heading": "Enter your email to get your personal reset plan",
+      "placeholder": "Your email",
+      "buttonText": "Get Your Plan",
+      "privacyText": "We respect your privacy. Unsubscribe anytime."
+    },
+    {
+      "type": "loading",
+      "id": "loading",
+      "heading": "Building your reset plan",
+      "durationMs": 9000,
+      "phases": [
+        {
+          "label": "Mapping energy patterns",
+          "durationMs": 3000
+        },
+        {
+          "label": "Identifying pressure points",
+          "durationMs": 3000
+        },
+        {
+          "label": "Structuring your daily plan",
+          "durationMs": 3000
+        }
+      ],
+      "reviews": [
+        {
+          "text": "I was skeptical, but the structured daily routine actually changed how I operate. No fluff, just action.",
+          "author": "James R.",
+          "rating": 5
+        },
+        {
+          "text": "Finally something that doesn't read like generic advice. The daily structure is simple and it works.",
+          "author": "Mark T.",
+          "rating": 5
+        },
+        {
+          "text": "Two weeks in — sleeping better, sharper focus, and I actually feel in control of my day again.",
+          "author": "David K.",
+          "rating": 4
+        }
+      ]
+    },
+    {
+      "type": "paywall",
+      "id": "paywall",
+      "heading": "Your Recovery Plan Is Ready",
+      "subtitle": "Personalized to your burnout level",
+      "badge": "BURNOUT RECOVERY",
+      "chartType": "radar",
+      "nameKey": "name_capture",
+      "metrics": [
+        {
+          "label": "Level",
+          "value": "Severe",
+          "color": "#FF8855"
+        },
+        {
+          "label": "Recovery",
+          "value": "8–12 wks"
+        },
+        {
+          "label": "Success",
+          "value": "91%"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1027 @@
+{
+  "slug": "confidence",
+  "meta": {
+    "title": "28-Day Confidence Program",
+    "description": "A personalized plan to build real confidence with women — through daily action, not theory",
+    "ogImage": "/images/og/confidence.png"
+  },
+  "settings": {
+    "progressStepTypes": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "showProgressOn": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "hideBackOn": [
+      "loading",
+      "email-capture",
+      "k-outcome",
+      "paywall"
+    ],
+    "analyticsPrefix": "confidence"
+  },
+  "steps": [
+    {
+      "type": "interstitial",
+      "id": "k-intro",
+      "heading": "28-DAY CONFIDENCE PROGRAM",
+      "body": "Take the 1-minute quiz and get a plan built for how you actually operate.",
+      "variant": "commitment",
+      "buttonText": "Start Quiz"
+    },
+    {
+      "type": "single-select",
+      "id": "k-age",
+      "question": "How old are you?",
+      "options": [
+        { "label": "18-29", "value": "18-29" },
+        { "label": "30-44", "value": "30-44" },
+        { "label": "45-54", "value": "45-54" },
+        { "label": "55+", "value": "55+" }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q1-training-history",
+      "question": "Have you ever worked on your confidence with women in a structured way?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q2-motivation",
+      "question": "What do you want to fix first?",
+      "options": [
+        { "label": "Approach without freezing", "value": "approach" },
+        { "label": "Stay calm in the moment", "value": "stay_calm" },
+        { "label": "Feel confident in intimate moments", "value": "confidence_control" },
+        { "label": "Overall confidence with women", "value": "overall_performance" }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-social1",
+      "heading": "850,000+ men have already taken back control with us",
+      "body": "You're not starting from scratch. Thousands are already ahead.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "k-q3-duration",
+      "question": "How long can you hold a conversation with a woman you're attracted to?",
+      "options": [
+        {
+          "label": "Under a minute",
+          "value": "under_1",
+          "icon": "Clock"
+        },
+        {
+          "label": "A few minutes",
+          "value": "2_to_5",
+          "icon": "Clock"
+        },
+        {
+          "label": "5-10 minutes",
+          "value": "5_10",
+          "icon": "Zap"
+        },
+        {
+          "label": "10+ minutes",
+          "value": "10_plus",
+          "icon": "Flame"
+        },
+        {
+          "label": "It depends on the situation",
+          "value": "varies",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q4-ideal-control",
+      "question": "How comfortable do you want to feel around women?",
+      "options": [
+        {
+          "label": "Decent — no panic",
+          "value": "decent",
+          "icon": "Clock"
+        },
+        {
+          "label": "Good — relaxed and natural",
+          "value": "relaxed",
+          "icon": "Zap"
+        },
+        {
+          "label": "Very comfortable — leading conversations",
+          "value": "leading",
+          "icon": "Flame"
+        },
+        {
+          "label": "Completely in control",
+          "value": "dominant",
+          "icon": "Dumbbell"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q5-premature",
+      "question": "How often do you freeze up or bail out of a situation with a woman?",
+      "options": [
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Shield"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "Almost every time",
+          "value": "almost_always",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q6-desire",
+      "question": "How strong is your desire to meet women right now?",
+      "options": [
+        {
+          "label": "Very strong",
+          "value": "every_day",
+          "icon": "Flame"
+        },
+        {
+          "label": "Strong",
+          "value": "few_week",
+          "icon": "Zap"
+        },
+        {
+          "label": "Moderate",
+          "value": "once_week",
+          "icon": "Meh"
+        },
+        {
+          "label": "Low",
+          "value": "few_month",
+          "icon": "Clock"
+        },
+        {
+          "label": "Depends on my mood",
+          "value": "depends",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "k-q7-hardness",
+      "statement": "How would you rate your confidence when it counts?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Low",
+      "maxLabel": "Bulletproof"
+    },
+    {
+      "type": "single-select",
+      "id": "k-q8-edge",
+      "question": "How long can you hold your ground in a high-pressure social moment?",
+      "options": [
+        {
+          "label": "Under a minute",
+          "value": "under_1",
+          "icon": "Clock"
+        },
+        {
+          "label": "A few minutes",
+          "value": "2_5",
+          "icon": "Zap"
+        },
+        {
+          "label": "5-10 minutes",
+          "value": "5_10",
+          "icon": "Flame"
+        },
+        {
+          "label": "10+ minutes",
+          "value": "10_plus",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Hard to say",
+          "value": "hard_to_say",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q9-pullback",
+      "question": "Can you catch yourself spiraling and reset on the spot?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        },
+        {
+          "label": "Hard to say",
+          "value": "hard_to_say",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q10-control-factor",
+      "question": "What matters more for confidence?",
+      "options": [
+        {
+          "label": "Knowing what to say",
+          "value": "words",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Controlling your state",
+          "value": "control",
+          "icon": "Target"
+        },
+        {
+          "label": "Both equally",
+          "value": "both",
+          "icon": "Shield"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-info-scm",
+      "heading": "Daily practice + state control training.",
+      "body": "Your plan builds confidence through small daily actions — not theory, not pickup lines. Just structured practice.",
+      "variant": "expert",
+      "expertName": "Dr. Ravi N.",
+      "expertTitle": "Senior Researcher, Applied Behavioral Science",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "likert",
+      "id": "k-q11-drive",
+      "statement": "How strong is your drive right now?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Low",
+      "maxLabel": "High"
+    },
+    {
+      "type": "single-select",
+      "id": "k-q12-confidence",
+      "question": "How do you feel about yourself after meeting someone new?",
+      "options": [
+        {
+          "label": "Fully confident",
+          "value": "fully",
+          "icon": "Shield"
+        },
+        {
+          "label": "Could be better",
+          "value": "could_be_better",
+          "icon": "Meh"
+        },
+        {
+          "label": "Unsure most of the time",
+          "value": "unsure",
+          "icon": "EyeOff"
+        },
+        {
+          "label": "Not confident at all",
+          "value": "not_confident",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q13-satisfaction",
+      "question": "How satisfied are you with how things go with women?",
+      "options": [
+        {
+          "label": "Satisfied",
+          "value": "satisfied",
+          "icon": "ThumbsUp"
+        },
+        {
+          "label": "Mostly fine",
+          "value": "mostly_fine",
+          "icon": "Meh"
+        },
+        {
+          "label": "Not really",
+          "value": "not_really",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Not at all",
+          "value": "not_at_all",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q14-anxiety",
+      "question": "How often do you feel tense before getting close to someone?",
+      "options": [
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Shield"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "Almost always",
+          "value": "almost_always",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q15-partner",
+      "question": "What's your relationship situation right now?",
+      "options": [
+        {
+          "label": "In a relationship",
+          "value": "very_close",
+          "icon": "Heart"
+        },
+        {
+          "label": "Seeing someone casually",
+          "value": "somewhat",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Single, dating",
+          "value": "dating_actively",
+          "icon": "HeartCrack"
+        },
+        {
+          "label": "Single, not dating",
+          "value": "single",
+          "icon": "Users"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q16-control-importance",
+      "question": "How much does your confidence with women affect the rest of your life?",
+      "options": [
+        {
+          "label": "A lot",
+          "value": "a_lot",
+          "icon": "Flame"
+        },
+        {
+          "label": "Somewhat",
+          "value": "somewhat",
+          "icon": "Meh"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "HelpCircle"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "k-q17-dial-back",
+      "statement": "How well can you stay calm when stress or tension hits?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "No control",
+      "maxLabel": "Total control"
+    },
+    {
+      "type": "likert",
+      "id": "k-q18-recovery",
+      "statement": "How fast do you bounce back after a rejection or awkward moment?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Takes a while",
+      "maxLabel": "Right away"
+    },
+    {
+      "type": "single-select",
+      "id": "k-q19-positions",
+      "question": "How often do you leave conversations early just to avoid awkwardness?",
+      "options": [
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Shield"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Often",
+          "value": "often",
+          "icon": "Flame"
+        },
+        {
+          "label": "Almost every time",
+          "value": "almost_always",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q20-breathing",
+      "question": "Do you have any technique to calm yourself down in the moment?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-testimonial",
+      "heading": "Real results from real men",
+      "body": "",
+      "variant": "social-proof",
+      "buttonText": "Continue",
+      "reviews": [
+        {
+          "text": "I didn't expect it to work this fast. The control I have now is night and day.",
+          "author": "Jake, 29"
+        },
+        {
+          "text": "Used to freeze up every time I tried to talk to someone new. Now I actually enjoy it.",
+          "author": "Ryan, 25"
+        },
+        {
+          "text": "The daily exercises felt small but they added up fast. My friends noticed before I did.",
+          "author": "Chris, 33"
+        },
+        {
+          "text": "I stopped overthinking what to say and started just being present. Game changer.",
+          "author": "Tom, 27"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q21-frequency",
+      "question": "How many days a week can you commit to this?",
+      "options": [
+        {
+          "label": "Less than 2 days",
+          "value": "lt_2",
+          "icon": "Clock"
+        },
+        {
+          "label": "2-3 days",
+          "value": "2_3",
+          "icon": "Zap"
+        },
+        {
+          "label": "4-5 days",
+          "value": "4_5",
+          "icon": "Flame"
+        },
+        {
+          "label": "More than 5 days",
+          "value": "5_plus",
+          "icon": "Dumbbell"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q22-session-length",
+      "question": "How long should each session be?",
+      "options": [
+        {
+          "label": "2-5 minutes",
+          "value": "2_5",
+          "icon": "Clock"
+        },
+        {
+          "label": "5-10 minutes (recommended)",
+          "value": "5_10",
+          "icon": "Zap"
+        },
+        {
+          "label": "11-15 minutes",
+          "value": "11_15",
+          "icon": "Flame"
+        },
+        {
+          "label": "15+ minutes",
+          "value": "15_plus",
+          "icon": "Dumbbell"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q23-intensity",
+      "question": "What pace works for you?",
+      "options": [
+        {
+          "label": "Easy and low-key",
+          "value": "easy",
+          "icon": "Leaf"
+        },
+        {
+          "label": "Balanced",
+          "value": "balanced",
+          "icon": "Target"
+        },
+        {
+          "label": "Push me harder",
+          "value": "challenge",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q24-activity",
+      "question": "How much do you move during a typical week?",
+      "options": [
+        {
+          "label": "Not much",
+          "value": "not_active",
+          "icon": "Minus"
+        },
+        {
+          "label": "Some movement here and there",
+          "value": "some",
+          "icon": "Waves"
+        },
+        {
+          "label": "Working out 2-3x a week",
+          "value": "regular",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Very active, training daily",
+          "value": "very_active",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q25-sitting",
+      "question": "How much of your day is spent sitting?",
+      "options": [
+        {
+          "label": "Most of the day",
+          "value": "all_day",
+          "icon": "Frown"
+        },
+        {
+          "label": "4-7 hours",
+          "value": "4_7",
+          "icon": "Meh"
+        },
+        {
+          "label": "1-3 hours",
+          "value": "1_3",
+          "icon": "Zap"
+        },
+        {
+          "label": "Under an hour",
+          "value": "under_1",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q26-alcohol",
+      "question": "How often do you drink?",
+      "options": [
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Ban"
+        },
+        {
+          "label": "Now and then",
+          "value": "occasionally",
+          "icon": "Beer"
+        },
+        {
+          "label": "A few times a week",
+          "value": "several_week",
+          "icon": "Meh"
+        },
+        {
+          "label": "Every day",
+          "value": "daily",
+          "icon": "Flame"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q27-smoking",
+      "question": "Do you smoke?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q28-sleep",
+      "question": "How many hours of sleep do you get on a normal night?",
+      "options": [
+        {
+          "label": "Under 5 hours",
+          "value": "under_5",
+          "icon": "Frown"
+        },
+        {
+          "label": "5-7 hours",
+          "value": "5_7",
+          "icon": "Moon"
+        },
+        {
+          "label": "7-8 hours",
+          "value": "7_8",
+          "icon": "BedDouble"
+        },
+        {
+          "label": "8+ hours",
+          "value": "8_plus",
+          "icon": "Smile"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "k-q29-pressure",
+      "statement": "How much pressure do you deal with daily?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Low",
+      "maxLabel": "Maxed out"
+    },
+    {
+      "type": "single-select",
+      "id": "k-q30-solo",
+      "question": "How often do you go out to places where you could meet someone?",
+      "options": [
+        {
+          "label": "Every day",
+          "value": "daily",
+          "icon": "Flame"
+        },
+        {
+          "label": "A few times a week",
+          "value": "several_week",
+          "icon": "Zap"
+        },
+        {
+          "label": "Rarely",
+          "value": "rarely",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Ban"
+        },
+        {
+          "label": "I don't go out",
+          "value": "skip",
+          "icon": "EyeOff"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q31-social-media",
+      "question": "How much time do you spend scrolling social media instead of going out?",
+      "options": [
+        {
+          "label": "Hours every day",
+          "value": "daily",
+          "icon": "Flame"
+        },
+        {
+          "label": "A decent amount",
+          "value": "several_week",
+          "icon": "Zap"
+        },
+        {
+          "label": "Not much",
+          "value": "rarely",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "Barely any",
+          "value": "never",
+          "icon": "Ban"
+        },
+        {
+          "label": "Skip this one",
+          "value": "skip",
+          "icon": "EyeOff"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q32-impact1",
+      "question": "I've avoided dating because I don't feel confident enough",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q33-impact2",
+      "question": "I've memorized scripts or routines hoping they'd make me confident",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q34-impact3",
+      "question": "I wonder if women notice how nervous I actually am",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q35-impact4",
+      "question": "I've skipped social events because I didn't feel up for it",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "k-q36-impact5",
+      "question": "After one bad experience, I shut down instead of trying again",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-info-program",
+      "heading": "Think of it as training — but for real life.",
+      "body": "A structured plan that builds strength, tracks your progress, and grows your confidence week by week.",
+      "variant": "commitment",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "multi-select",
+      "id": "k-q37-topics",
+      "question": "While we build your plan — anything else you want to work on?",
+      "options": [
+        {
+          "label": "Approach women naturally",
+          "value": "approach",
+          "icon": "Flame"
+        },
+        {
+          "label": "Feel in control during intimacy",
+          "value": "intimacy_control",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "Kill the tension before dates",
+          "value": "tension",
+          "icon": "ShieldOff"
+        },
+        {
+          "label": "Build a social circle",
+          "value": "social_circle",
+          "icon": "Heart"
+        },
+        {
+          "label": "Push past comfort zones",
+          "value": "comfort_zones",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "All of the above",
+          "value": "all",
+          "icon": "CheckCheck"
+        }
+      ]
+    },
+    {
+      "type": "loading",
+      "id": "k-loading",
+      "heading": "Building your personal program",
+      "durationMs": 9000,
+      "socialProof": "850,000+ men have started their confidence journey",
+      "phases": [
+        {
+          "label": "Analyzing your responses",
+          "durationMs": 3000
+        },
+        {
+          "label": "Building your confidence profile",
+          "durationMs": 3000
+        },
+        {
+          "label": "Creating your program",
+          "durationMs": 3000
+        }
+      ],
+      "reviews": [
+        {
+          "text": "I didn't think a few minutes a day could change anything. Two weeks in and I'm showing up differently in every conversation.",
+          "author": "Alex M.",
+          "rating": 5
+        },
+        {
+          "text": "Straightforward program, no fluff. I noticed a real shift in how I carry myself within the first week.",
+          "author": "Chris D.",
+          "rating": 5
+        },
+        {
+          "text": "My confidence with women is way up. I actually look forward to putting myself out there instead of avoiding it.",
+          "author": "Ryan P.",
+          "rating": 4
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-info-plan-ready",
+      "heading": "Your 4-week Confidence Program is ready.",
+      "body": "Approaching naturally. Staying calm under pressure. Leading conversations. Bedroom confidence. Real connections.",
+      "variant": "commitment",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "email-capture",
+      "id": "k-email",
+      "heading": "Enter your email to unlock your personal Confidence Program",
+      "placeholder": "Your email",
+      "buttonText": "Get My Plan",
+      "privacyText": "We respect your privacy. Unsubscribe anytime."
+    },
+    {
+      "type": "paywall",
+      "id": "k-paywall",
+      "heading": "Your Confidence Plan Is Ready",
+      "subtitle": "Built for your strength level",
+      "badge": "CONFIDENCE PROGRAM",
+      "chartType": "progress",
+      "metrics": [
+        {
+          "label": "Level",
+          "value": "Beginner",
+          "color": "#a955ff"
+        },
+        {
+          "label": "Results in",
+          "value": "2–4 wks"
+        },
+        {
+          "label": "Success",
+          "value": "87%"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "k-outcome",
+      "heading": "See real changes in 28 days.",
+      "body": "Your 4-week Confidence Program is locked in. Approaching naturally, staying in control, building real connections.",
+      "variant": "commitment",
+      "buttonText": "Start Now"
+    }
+  ]
+}

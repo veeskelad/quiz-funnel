@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Build
+.next/
+out/
+dist/
+
+# Environment
+.env
+.env*.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Brainstorm mockups (persist locally, not in repo)
+.superpowers/
+
+# Cache
+.cache/
+
+# Playwright MCP
+.playwright-mcp/
+
+# Claude local
+.claude/settings.local.json
+
+*quiz.code*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Debug
+npm-debug.log*
+.vercel
+
+# Screenshots & temp audit files
+*.png
+audit-report.md
+lovon-*.png
+check-*.png
+
+# Test scripts (local only)
+scripts/test_*.py
+
+# Design files (local only)
+design/
+orchestration/
+.env.local

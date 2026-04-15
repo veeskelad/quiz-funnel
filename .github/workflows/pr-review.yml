@@ -1,0 +1,293 @@
+# PR Review Workflow
+#
+# This workflow runs automated checks on every pull request and posts
+# a consolidated review comment summarising the results.
+#
+# Branch protection note:
+#   After the first successful run, enable branch protection on `main` and
+#   require the `pr-review` status check before merging.  The check name is
+#   reported by the `post-review-comment` job.
+
+name: PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  # ──────────────────────────────────────────────────────────────────────────
+  # Secrets Scan — implemented by Security Lead (DEV-10)
+  # Uses Gitleaks to scan only the PR diff for secrets, credentials, and API
+  # keys. Fails the job if any secret is detected.
+  # ──────────────────────────────────────────────────────────────────────────
+  secrets-scan:
+    name: Secrets Scan
+    runs-on: ubuntu-latest
+    outputs:
+      secrets_result: ${{ steps.summary.outputs.secrets_result }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan PR diff for secrets
+        id: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build result summary
+        id: summary
+        if: always()
+        run: |
+          if [ "${{ steps.gitleaks.outcome }}" = "success" ]; then
+            echo 'secrets_result=No secrets detected' >> "$GITHUB_OUTPUT"
+          else
+            echo 'secrets_result=Secrets or credentials detected — review Gitleaks report' >> "$GITHUB_OUTPUT"
+          fi
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Security Analysis — implemented by Security Lead (DEV-10)
+  # Runs Semgrep with the OWASP Top 10 ruleset against only PR-changed files.
+  # Fails the job on any ERROR-severity (HIGH/CRITICAL) finding.
+  # ──────────────────────────────────────────────────────────────────────────
+  security-analysis:
+    name: Security Analysis
+    runs-on: ubuntu-latest
+    outputs:
+      security_result: ${{ steps.summary.outputs.security_result }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Identify changed files
+        id: changed
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed_files.txt
+          CHANGED_COUNT=$(wc -l < changed_files.txt | tr -d ' ')
+          echo "count=$CHANGED_COUNT" >> "$GITHUB_OUTPUT"
+          echo "Changed files ($CHANGED_COUNT):"
+          cat changed_files.txt
+
+      - name: Install Semgrep
+        if: steps.changed.outputs.count != '0'
+        run: pip install semgrep --quiet
+
+      - name: Run Semgrep OWASP Top 10 on changed files
+        id: semgrep
+        if: steps.changed.outputs.count != '0'
+        run: |
+          CHANGED_FILES=$(cat changed_files.txt | xargs)
+          set +e
+          semgrep scan \
+            --config p/owasp-top-ten \
+            --json \
+            --output semgrep-results.json \
+            $CHANGED_FILES
+          set -e
+
+          python3 - << 'PYEOF'
+          import json, sys
+          try:
+              data = json.load(open('semgrep-results.json'))
+          except Exception:
+              print("No semgrep results file — treating as clean")
+              sys.exit(0)
+          findings = data.get('results', [])
+          high_crit = [r for r in findings
+                       if r.get('extra', {}).get('severity', '') == 'ERROR']
+          if high_crit:
+              print(f"FAIL: {len(high_crit)} HIGH/CRITICAL OWASP finding(s):")
+              for r in high_crit:
+                  path = r.get('path', '?')
+                  line = r.get('start', {}).get('line', '?')
+                  rule = r.get('check_id', '?')
+                  print(f"  {path}:{line} — {rule}")
+              sys.exit(1)
+          lower = len(findings) - len(high_crit)
+          print(f"PASS: 0 HIGH/CRITICAL findings ({lower} lower-severity finding(s))")
+          PYEOF
+
+      - name: Build result summary
+        id: summary
+        if: always()
+        run: |
+          OUTCOME="${{ steps.semgrep.outcome }}"
+          if [ "$OUTCOME" = "success" ] || [ "$OUTCOME" = "skipped" ]; then
+            echo 'security_result=No HIGH/CRITICAL OWASP findings' >> "$GITHUB_OUTPUT"
+          else
+            echo 'security_result=OWASP HIGH/CRITICAL findings detected — see Semgrep report' >> "$GITHUB_OUTPUT"
+          fi
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Implemented by Code Quality Specialist (DEV-11)
+  # Runs ESLint and tsc --noEmit; exposes brief summaries as job outputs for
+  # the post-review-comment aggregator.
+  # ──────────────────────────────────────────────────────────────────────────
+  lint-typecheck:
+    name: Lint & Type-Check
+    runs-on: ubuntu-latest
+    outputs:
+      lint_result: ${{ steps.lint.outputs.lint_result }}
+      typecheck_result: ${{ steps.typecheck.outputs.typecheck_result }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        id: lint
+        # continue-on-error so the type-check step always runs even when lint fails
+        continue-on-error: true
+        run: |
+          set +e
+          output=$(npm run lint 2>&1)
+          exit_code=$?
+          if [ $exit_code -eq 0 ]; then
+            summary="0 errors"
+          else
+            summary=$(printf '%s' "$output" | head -c 500)
+          fi
+          {
+            echo "lint_result<<LINT_EOF"
+            printf '%s\n' "$summary"
+            echo "LINT_EOF"
+          } >> "$GITHUB_OUTPUT"
+          exit $exit_code
+
+      - name: Type-check
+        id: typecheck
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          output=$(npx tsc --noEmit 2>&1)
+          exit_code=$?
+          if [ $exit_code -eq 0 ]; then
+            summary="0 errors"
+          else
+            summary=$(printf '%s' "$output" | head -c 500)
+          fi
+          {
+            echo "typecheck_result<<TSC_EOF"
+            printf '%s\n' "$summary"
+            echo "TSC_EOF"
+          } >> "$GITHUB_OUTPUT"
+          exit $exit_code
+
+      # Fail the job if either lint or tsc reported errors.
+      # This runs after both steps so both outputs are always captured.
+      - name: Fail if lint or type-check errors
+        if: always()
+        run: |
+          lint_ok="${{ steps.lint.outcome }}"
+          tsc_ok="${{ steps.typecheck.outcome }}"
+          if [ "$lint_ok" != "success" ] || [ "$tsc_ok" != "success" ]; then
+            echo "One or more checks failed: lint=$lint_ok typecheck=$tsc_ok"
+            exit 1
+          fi
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Aggregator — posts a structured Markdown review comment on the PR
+  # Runs after all three jobs above regardless of their outcomes.
+  # ──────────────────────────────────────────────────────────────────────────
+  post-review-comment:
+    name: Post Review Comment
+    runs-on: ubuntu-latest
+    needs: [secrets-scan, security-analysis, lint-typecheck]
+    if: always()
+    steps:
+      - name: Post PR review comment
+        uses: actions/github-script@v7
+        env:
+          LINT_RESULT: ${{ needs.lint-typecheck.outputs.lint_result }}
+          TYPECHECK_RESULT: ${{ needs.lint-typecheck.outputs.typecheck_result }}
+        with:
+          script: |
+            function statusLabel(result) {
+              if (result === 'success')  return '🟢 pass';
+              if (result === 'failure')  return '🔴 critical';
+              if (result === 'skipped')  return '⏭️ skipped';
+              return '🟡 warning';           // cancelled / unknown
+            }
+
+            const secretsScan      = '${{ needs.secrets-scan.result }}';
+            const securityAnalysis = '${{ needs.security-analysis.result }}';
+            const lintTypecheck    = '${{ needs.lint-typecheck.result }}';
+            const lintResult       = process.env.LINT_RESULT || '';
+            const typecheckResult  = process.env.TYPECHECK_RESULT || '';
+
+            const overallOk =
+              secretsScan      === 'success' &&
+              securityAnalysis === 'success' &&
+              lintTypecheck    === 'success';
+
+            const overallBadge = overallOk ? '🟢 All checks passed' : '🔴 One or more checks failed';
+
+            const lintDetail = lintResult && lintResult !== '0 errors'
+              ? `\n<details><summary>Lint output</summary>\n\n\`\`\`\n${lintResult}\n\`\`\`\n</details>`
+              : '';
+            const typecheckDetail = typecheckResult && typecheckResult !== '0 errors'
+              ? `\n<details><summary>Type-check output</summary>\n\n\`\`\`\n${typecheckResult}\n\`\`\`\n</details>`
+              : '';
+
+            const body = [
+              '## PR Review Summary',
+              '',
+              overallBadge,
+              '',
+              '| Check | Result |',
+              '|---|---|',
+              `| 🔍 Secrets Scan      | ${statusLabel(secretsScan)}      |`,
+              `| 🛡️ Security Analysis | ${statusLabel(securityAnalysis)} |`,
+              `| 🧹 Lint / Type-Check | ${statusLabel(lintTypecheck)}    |`,
+              lintDetail,
+              typecheckDetail,
+              '',
+              '---',
+              '_Generated by the `pr-review` workflow. See the [Actions run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for full logs._',
+            ].join('\n');
+
+            // Find and update an existing bot comment, or create a new one.
+            const { data: comments } = await github.rest.issues.listComments({
+              owner:      context.repo.owner,
+              repo:       context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const botComment = comments.find(
+              c => c.user.type === 'Bot' && c.body.includes('## PR Review Summary')
+            );
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner:      context.repo.owner,
+                repo:       context.repo.repo,
+                comment_id: botComment.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner:        context.repo.owner,
+                repo:         context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-display);
+    background-color: var(--color-body);
+    color: var(--color-text-primary);
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: rgba(140, 58, 207, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .quiz-shell {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-inline: 1rem;
+    position: relative;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .option-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 0.875rem 1.25rem;
+    border-radius: var(--radius-tile);
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    text-align: left;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 200ms, background 200ms, box-shadow 200ms;
+  }
+
+  .option-tile:hover {
+    border-color: rgba(169, 85, 255, 0.3);
+    background: rgba(169, 85, 255, 0.06);
+  }
+
+  .option-tile[data-selected="true"],
+  .option-tile[data-selected="true"]:hover {
+    border-color: transparent;
+    border-width: 0;
+    padding: calc(0.875rem + 2px) calc(1.25rem + 2px);
+    background: linear-gradient(45deg, #a955ff, #ea51ff);
+    outline: none;
+    box-shadow: 0 10px 24px rgba(169, 85, 255, 0.5), 0 4px 12px rgba(234, 81, 255, 0.33);
+  }
+
+  .desktop-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 600px 800px at 50% 30%,
+      rgba(26, 10, 46, 0.7),
+      transparent
+    );
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(
+      45deg,
+      var(--color-gradient-start),
+      var(--color-gradient-end)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-fill {
+    background: linear-gradient(45deg, #a955ff, #ea51ff);
+    background-clip: border-box;
+    box-shadow: 0 10px 24px rgba(169, 85, 255, 0.5), 0 4px 12px rgba(234, 81, 255, 0.33);
+  }
+}
+
+/* Fluid typography — scales between 375px and 640px viewport */
+@utility text-fluid-xs {
+  font-size: clamp(0.625rem, 0.563rem + 0.27vw, 0.75rem);
+}
+@utility text-fluid-sm {
+  font-size: clamp(0.813rem, 0.75rem + 0.27vw, 0.875rem);
+}
+@utility text-fluid-base {
+  font-size: clamp(0.875rem, 0.75rem + 0.53vw, 1rem);
+}
+@utility text-fluid-lg {
+  font-size: clamp(1.125rem, 0.875rem + 1.07vw, 1.375rem);
+}
+@utility text-fluid-xl {
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 1.75rem);
+}

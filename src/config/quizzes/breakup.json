@@ -1,0 +1,1165 @@
+{
+  "slug": "breakup",
+  "meta": {
+    "title": "Breakup Quiz",
+    "description": "A structured plan to get back on your feet and take control after a breakup",
+    "ogImage": "/images/og/breakup.png"
+  },
+  "settings": {
+    "progressStepTypes": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "showProgressOn": [
+      "single-select",
+      "multi-select",
+      "likert",
+      "image-cards",
+      "text-input"
+    ],
+    "hideBackOn": [
+      "loading",
+      "email-capture",
+      "paywall"
+    ],
+    "analyticsPrefix": "breakup"
+  },
+  "steps": [
+    {
+      "type": "single-select",
+      "id": "b-age",
+      "question": "How old are you?",
+      "subtitle": "Your age changes the game plan. Tell us so we can build something that fits your situation.",
+      "options": [
+        {
+          "label": "18-29",
+          "value": "18-29",
+          "icon": "Users"
+        },
+        {
+          "label": "30-44",
+          "value": "30-44",
+          "icon": "Briefcase"
+        },
+        {
+          "label": "45-54",
+          "value": "45-54",
+          "icon": "Shield"
+        },
+        {
+          "label": "55+",
+          "value": "55+",
+          "icon": "Landmark"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "b-social1",
+      "heading": "Going through a breakup? 870,000+ men have already started their plan",
+      "body": "Hundreds of thousands of men dealing with the same thing took the first step. Most waited too long before they did.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "b-q1",
+      "question": "Are you trying to get your ex back?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q2",
+      "question": "Have you gone no contact with your ex?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "ThumbsUp"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "ThumbsDown"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q3",
+      "question": "Do you want your ex to realize what she lost?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Flame"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "Ban"
+        },
+        {
+          "label": "Not sure",
+          "value": "not_sure",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "b-act",
+      "heading": "9 out of 10 guys lose their ex for good because they freeze and do nothing",
+      "body": "Every day you sit on the fence, the window gets smaller. And someone else is already making moves.",
+      "variant": "stat",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "b-q4",
+      "question": "How has the breakup hit your confidence?",
+      "options": [
+        {
+          "label": "It goes up and down",
+          "value": "fluctuates",
+          "icon": "Waves"
+        },
+        {
+          "label": "It took a serious hit",
+          "value": "dropped",
+          "icon": "HeartCrack"
+        },
+        {
+          "label": "It's the same as before",
+          "value": "unchanged",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "image-cards",
+      "id": "b-q5",
+      "question": "I feel like I'm missing something critical right now.",
+      "options": [
+        {
+          "label": "Patience",
+          "value": "patience",
+          "icon": "Hourglass"
+        },
+        {
+          "label": "A push in the right direction",
+          "value": "push",
+          "icon": "Compass"
+        },
+        {
+          "label": "A clear strategy",
+          "value": "strategy",
+          "icon": "Target"
+        },
+        {
+          "label": "Confidence",
+          "value": "confidence",
+          "icon": "ShieldCheck"
+        }
+      ],
+      "columns": 2
+    },
+    {
+      "type": "single-select",
+      "id": "b-q6",
+      "question": "Lately I've been reacting on impulse more than I usually would",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        },
+        {
+          "label": "Hard to say",
+          "value": "hard_to_say",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "b-odds",
+      "heading": "The numbers are on your side",
+      "body": "Most relationships that seem over still have a path back — if you act before the window closes.",
+      "variant": "stat",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "b-q7",
+      "question": "Does your ex usually know exactly what she wants?",
+      "subtitle": "Think about how she made decisions during the relationship.",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes",
+          "icon": "Check"
+        },
+        {
+          "label": "No",
+          "value": "no",
+          "icon": "X"
+        },
+        {
+          "label": "Sometimes",
+          "value": "sometimes",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q8",
+      "question": "Your ex tends to be...",
+      "options": [
+        {
+          "label": "More low-key, stays in the background",
+          "value": "low_key",
+          "icon": "Moon"
+        },
+        {
+          "label": "The center of attention type",
+          "value": "spotlight",
+          "icon": "Mic"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "b-q9",
+      "statement": "How strongly does your ex react to things emotionally?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Barely reacts",
+      "maxLabel": "Extremely"
+    },
+    {
+      "type": "interstitial",
+      "id": "b-science",
+      "heading": "How this actually works",
+      "body": "Attraction isn't random — it's wired into your brain chemistry. Oxytocin drives trust, closeness, and the pull toward another person. When those levels rise, the pull toward reconnection builds naturally — before either of you makes a conscious choice.",
+      "variant": "expert",
+      "expertName": "Dr. James H.",
+      "expertTitle": "Professor of Behavioral Psychology",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "b-q10",
+      "question": "When did things end between you two?",
+      "options": [
+        {
+          "label": "Less than a week ago",
+          "value": "less_week",
+          "icon": "Clock"
+        },
+        {
+          "label": "Within the last month",
+          "value": "this_month",
+          "icon": "Sunrise"
+        },
+        {
+          "label": "1-3 months back",
+          "value": "1_3_months",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Over 3 months ago",
+          "value": "over_3_months",
+          "icon": "Frown"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q11",
+      "question": "How did the breakup go down?",
+      "options": [
+        {
+          "label": "I ended it",
+          "value": "i_ended",
+          "icon": "Hand"
+        },
+        {
+          "label": "She ended it",
+          "value": "she_ended",
+          "icon": "HeartCrack"
+        },
+        {
+          "label": "It was mutual",
+          "value": "mutual",
+          "icon": "Handshake"
+        },
+        {
+          "label": "It's complicated",
+          "value": "complicated",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q12",
+      "question": "How long were you two together?",
+      "options": [
+        {
+          "label": "Over 3 years",
+          "value": "over_3y",
+          "icon": "Landmark"
+        },
+        {
+          "label": "1-3 years",
+          "value": "1_3y",
+          "icon": "Clock"
+        },
+        {
+          "label": "6 months to a year",
+          "value": "6m_1y",
+          "icon": "Sunrise"
+        },
+        {
+          "label": "Under 6 months",
+          "value": "under_6m",
+          "icon": "Zap"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q13",
+      "question": "What led to the breakup? Pick all that apply.",
+      "options": [
+        {
+          "label": "Money problems",
+          "value": "money",
+          "icon": "DollarSign"
+        },
+        {
+          "label": "Nonstop fighting",
+          "value": "fighting",
+          "icon": "Angry"
+        },
+        {
+          "label": "I cheated",
+          "value": "i_cheated",
+          "icon": "Ban"
+        },
+        {
+          "label": "The connection faded",
+          "value": "faded",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "We stopped communicating",
+          "value": "communication",
+          "icon": "MessageSquareOff"
+        },
+        {
+          "label": "Outside pressure",
+          "value": "external",
+          "icon": "Megaphone"
+        },
+        {
+          "label": "She cheated",
+          "value": "she_cheated",
+          "icon": "HeartCrack"
+        },
+        {
+          "label": "I honestly don't know",
+          "value": "dont_know",
+          "icon": "CircleHelp"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q14",
+      "question": "What hit you hardest after the breakup?",
+      "options": [
+        {
+          "label": "Not talking to her every day",
+          "value": "daily_connection",
+          "icon": "PhoneOff"
+        },
+        {
+          "label": "Mood swings — anger, regret, sadness, all at once",
+          "value": "mood_swings",
+          "icon": "Waves"
+        },
+        {
+          "label": "Running the house alone",
+          "value": "household",
+          "icon": "Home"
+        },
+        {
+          "label": "Memories that won't stop replaying",
+          "value": "memories",
+          "icon": "Image"
+        },
+        {
+          "label": "Realizing the future you planned is gone",
+          "value": "lost_plans",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Sorting out money and logistics",
+          "value": "money_logistics",
+          "icon": "Wallet"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q15",
+      "question": "Where do things stand between you and your ex right now?",
+      "options": [
+        {
+          "label": "We're still on good terms",
+          "value": "friends",
+          "icon": "Handshake"
+        },
+        {
+          "label": "Zero contact",
+          "value": "no_contact",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "We've been physical since the breakup",
+          "value": "intimate",
+          "icon": "Flame"
+        },
+        {
+          "label": "We talk now and then",
+          "value": "occasional",
+          "icon": "MessageCircle"
+        },
+        {
+          "label": "Only practical stuff (kids, logistics)",
+          "value": "business",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q16",
+      "question": "Is she seeing someone else?",
+      "options": [
+        {
+          "label": "Probably",
+          "value": "probably",
+          "icon": "CircleHelp"
+        },
+        {
+          "label": "Yes, she is",
+          "value": "yes",
+          "icon": "Users"
+        },
+        {
+          "label": "No way",
+          "value": "no",
+          "icon": "Ban"
+        },
+        {
+          "label": "I'm not sure",
+          "value": "not_sure",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q17",
+      "question": "How often does loneliness hit you?",
+      "options": [
+        {
+          "label": "A lot",
+          "value": "often",
+          "icon": "Frown"
+        },
+        {
+          "label": "It doesn't",
+          "value": "never",
+          "icon": "ThumbsUp"
+        },
+        {
+          "label": "Here and there",
+          "value": "sometimes",
+          "icon": "Meh"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q18",
+      "question": "Since things ended, she keeps sending mixed signals.",
+      "options": [
+        {
+          "label": "That's exactly it",
+          "value": "agree",
+          "icon": "Check"
+        },
+        {
+          "label": "Somewhat",
+          "value": "partly",
+          "icon": "Meh"
+        },
+        {
+          "label": "No, not really",
+          "value": "disagree",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q19",
+      "question": "I keep almost texting her — then I stop myself at the last second.",
+      "options": [
+        {
+          "label": "That's me",
+          "value": "agree",
+          "icon": "Check"
+        },
+        {
+          "label": "Sometimes",
+          "value": "partly",
+          "icon": "Meh"
+        },
+        {
+          "label": "No, not really",
+          "value": "disagree",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q20",
+      "question": "What's the biggest gap in your life right now?",
+      "options": [
+        {
+          "label": "Someone who actually gets me",
+          "value": "emotional_support",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Real conversation",
+          "value": "communication",
+          "icon": "MessageCircle"
+        },
+        {
+          "label": "Feeling wanted and appreciated",
+          "value": "attention",
+          "icon": "Gift"
+        },
+        {
+          "label": "Financial ground under my feet",
+          "value": "financial",
+          "icon": "Landmark"
+        },
+        {
+          "label": "Physical closeness",
+          "value": "intimacy",
+          "icon": "HeartPulse"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "b-thanks",
+      "heading": "Got it. We're building your plan now.",
+      "body": "Our team of relationship strategists and coaches has mapped thousands of breakup situations. Every plan we build is matched to your specific case.",
+      "variant": "expert",
+      "expertName": "Dr. Sarah L.",
+      "expertTitle": "Senior Research Fellow, Attachment Theory",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q21",
+      "question": "What's taken a hit in your daily routine since things ended?",
+      "options": [
+        {
+          "label": "Sleep is wrecked",
+          "value": "sleep",
+          "icon": "Moon"
+        },
+        {
+          "label": "I've let myself go",
+          "value": "self_care",
+          "icon": "UserX"
+        },
+        {
+          "label": "Hard to focus on work or anything else",
+          "value": "focus",
+          "icon": "Briefcase"
+        },
+        {
+          "label": "Nothing excites me like it used to",
+          "value": "interest",
+          "icon": "Gamepad2"
+        },
+        {
+          "label": "None of these",
+          "value": "none",
+          "icon": "Ban"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q22",
+      "question": "Has any of this happened to you?",
+      "options": [
+        {
+          "label": "Constant pressure, hard to breathe",
+          "value": "overwhelmed",
+          "icon": "Waves"
+        },
+        {
+          "label": "Confidence has dropped",
+          "value": "confidence",
+          "icon": "TrendingDown"
+        },
+        {
+          "label": "Drinking more than usual",
+          "value": "drinking",
+          "icon": "Beer"
+        },
+        {
+          "label": "Low energy, no drive",
+          "value": "low_energy",
+          "icon": "BatteryLow"
+        },
+        {
+          "label": "Short fuse — everything sets me off",
+          "value": "irritable",
+          "icon": "Angry"
+        },
+        {
+          "label": "Feeling guilty or like I'm not enough",
+          "value": "guilt",
+          "icon": "Frown"
+        },
+        {
+          "label": "Completely drained, nothing left in the tank",
+          "value": "drained",
+          "icon": "HeartCrack"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q23",
+      "question": "What's been the hardest part of day-to-day life since the split?",
+      "options": [
+        {
+          "label": "Handling money on my own",
+          "value": "finances",
+          "icon": "Receipt"
+        },
+        {
+          "label": "Dealing with shared stuff",
+          "value": "shared",
+          "icon": "ClipboardList"
+        },
+        {
+          "label": "Fielding questions from people around me",
+          "value": "questions",
+          "icon": "UsersRound"
+        },
+        {
+          "label": "Getting used to a completely different routine",
+          "value": "routine",
+          "icon": "Clock"
+        },
+        {
+          "label": "Rebuilding some kind of daily structure",
+          "value": "structure",
+          "icon": "Puzzle"
+        },
+        {
+          "label": "None of this applies",
+          "value": "none",
+          "icon": "Ban"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q24",
+      "question": "How often do you catch yourself imagining her with another guy?",
+      "options": [
+        {
+          "label": "Constantly",
+          "value": "always",
+          "icon": "RefreshCw"
+        },
+        {
+          "label": "Now and then",
+          "value": "sometimes",
+          "icon": "Meh"
+        },
+        {
+          "label": "Never",
+          "value": "never",
+          "icon": "Ban"
+        }
+      ]
+    },
+    {
+      "type": "interstitial",
+      "id": "b-profile",
+      "heading": "Your Situation Breakdown",
+      "body": "Based on your answers: expect low energy, scattered focus, constant tension, and difficulty staying in control.",
+      "variant": "profile-summary",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "interstitial",
+      "id": "b-urgency",
+      "heading": "Every day you stay quiet, the gap gets wider",
+      "body": "Every mixed signal you ignore costs you ground. When that window shuts, it shuts for good.",
+      "variant": "stat",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "single-select",
+      "id": "b-q25",
+      "question": "Deep down, do you believe she's the right one for you?",
+      "options": [
+        {
+          "label": "Without a doubt",
+          "value": "definitely",
+          "icon": "Check"
+        },
+        {
+          "label": "I think so, but I'm not sure",
+          "value": "not_sure",
+          "icon": "Meh"
+        },
+        {
+          "label": "Honestly, probably not",
+          "value": "probably_not",
+          "icon": "X"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q26",
+      "question": "What are the things that still remind you of her?",
+      "options": [
+        {
+          "label": "A show or movie that was \"ours\"",
+          "value": "show",
+          "icon": "Tv"
+        },
+        {
+          "label": "A place that still means something",
+          "value": "place",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Cooking together",
+          "value": "cooking",
+          "icon": "UtensilsCrossed"
+        },
+        {
+          "label": "Something we always did together",
+          "value": "activity",
+          "icon": "Target"
+        },
+        {
+          "label": "A song that takes me right back",
+          "value": "song",
+          "icon": "Music"
+        },
+        {
+          "label": "The spot where it all started",
+          "value": "beginning",
+          "icon": "Sunrise"
+        },
+        {
+          "label": "Matching tattoos",
+          "value": "tattoos",
+          "icon": "Pen"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q27",
+      "question": "What did she like about you in the beginning?",
+      "options": [
+        {
+          "label": "That I was there for her emotionally",
+          "value": "emotional_support",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "How I looked",
+          "value": "looks",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "My mind",
+          "value": "intellect",
+          "icon": "BookOpen"
+        },
+        {
+          "label": "My build / physical shape",
+          "value": "physique",
+          "icon": "Dumbbell"
+        },
+        {
+          "label": "My sense of humor",
+          "value": "humor",
+          "icon": "Laugh"
+        }
+      ]
+    },
+    {
+      "type": "single-select",
+      "id": "b-q28",
+      "question": "What was the first date like?",
+      "options": [
+        {
+          "label": "Something I'll never forget",
+          "value": "unforgettable",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "Felt real from the start",
+          "value": "heartwarming",
+          "icon": "Heart"
+        },
+        {
+          "label": "Honestly a bit awkward",
+          "value": "awkward",
+          "icon": "EyeOff"
+        },
+        {
+          "label": "Nervous but electric",
+          "value": "nervous",
+          "icon": "Zap"
+        },
+        {
+          "label": "Easy and fun",
+          "value": "playful",
+          "icon": "Smile"
+        },
+        {
+          "label": "Instant spark",
+          "value": "chemistry",
+          "icon": "Bolt"
+        }
+      ]
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q29",
+      "question": "What was the best part of spending time together?",
+      "options": [
+        {
+          "label": "Going on adventures",
+          "value": "adventures",
+          "icon": "Globe"
+        },
+        {
+          "label": "Going out with friends, together",
+          "value": "social",
+          "icon": "PartyPopper"
+        },
+        {
+          "label": "Our spot — the place we always went",
+          "value": "spot",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Just being home together, no pressure",
+          "value": "home",
+          "icon": "Home"
+        },
+        {
+          "label": "Doing things we both loved",
+          "value": "shared",
+          "icon": "Handshake"
+        },
+        {
+          "label": "Talking late into the night",
+          "value": "late_talks",
+          "icon": "Moon"
+        },
+        {
+          "label": "Working out or playing sports together",
+          "value": "active",
+          "icon": "Dumbbell"
+        }
+      ]
+    },
+    {
+      "type": "image-cards",
+      "id": "b-q30",
+      "question": "How would you describe the physical side of your relationship?",
+      "options": [
+        {
+          "label": "Slow and close",
+          "value": "slow",
+          "icon": "Flame"
+        },
+        {
+          "label": "Intense and adventurous",
+          "value": "intense",
+          "icon": "Zap"
+        },
+        {
+          "label": "A mix of both",
+          "value": "balance",
+          "icon": "Scale"
+        },
+        {
+          "label": "Rather not say",
+          "value": "skip",
+          "icon": "Lock"
+        }
+      ],
+      "columns": 2
+    },
+    {
+      "type": "interstitial",
+      "id": "b-oxytocin",
+      "heading": "Strategy beats emotion every time",
+      "body": "Men who follow a structured approach after a breakup are 3x more likely to re-establish meaningful contact. The key isn't chasing — it's strategic positioning.",
+      "variant": "expert",
+      "expertName": "Dr. Michael T.",
+      "expertTitle": "Relationship Dynamics Researcher",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "multi-select",
+      "id": "b-q31",
+      "question": "What drew you to her the most?",
+      "options": [
+        {
+          "label": "Warm and kind",
+          "value": "kind",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Beautiful",
+          "value": "gorgeous",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "Made me laugh",
+          "value": "funny",
+          "icon": "Laugh"
+        },
+        {
+          "label": "Always had my back",
+          "value": "supportive",
+          "icon": "Shield"
+        },
+        {
+          "label": "Passionate",
+          "value": "passionate",
+          "icon": "Flame"
+        },
+        {
+          "label": "Confident, sure of herself",
+          "value": "confident",
+          "icon": "SmilePlus"
+        }
+      ]
+    },
+    {
+      "type": "image-cards",
+      "id": "b-q32",
+      "question": "How did your relationship begin?",
+      "options": [
+        {
+          "label": "Instant spark",
+          "value": "1",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "Easy and natural",
+          "value": "2",
+          "icon": "Coffee"
+        },
+        {
+          "label": "Whirlwind romance",
+          "value": "3",
+          "icon": "Wind"
+        },
+        {
+          "label": "Hard to describe",
+          "value": "4",
+          "icon": "CircleHelp"
+        }
+      ],
+      "columns": 2
+    },
+    {
+      "type": "interstitial",
+      "id": "b-social2",
+      "heading": "76% of our users saw a real shift within the first week",
+      "body": "",
+      "variant": "social-proof",
+      "buttonText": "Continue",
+      "reviews": [
+        {
+          "text": "I didn't believe it at first. But after day three, something clicked. I stopped spiraling and started acting.",
+          "author": "Alex, 34"
+        },
+        {
+          "text": "I was checking her socials every hour. By week two, I genuinely stopped caring. That shift was wild.",
+          "author": "Daniel, 28"
+        },
+        {
+          "text": "The structure kept me from doing something stupid. I followed the plan and she actually reached out first.",
+          "author": "Marcus, 31"
+        },
+        {
+          "text": "I thought I needed closure from her. Turns out I just needed a system to get my head straight.",
+          "author": "James, 26"
+        }
+      ]
+    },
+    {
+      "type": "likert",
+      "id": "b-q33",
+      "statement": "How badly do you want her back?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Not at all",
+      "maxLabel": "More than anything"
+    },
+    {
+      "type": "interstitial",
+      "id": "b-community",
+      "heading": "Join 870,000+ men who already started",
+      "body": "You're not doing this alone. Hundreds of thousands of men have taken this step before you.",
+      "variant": "social-proof",
+      "buttonText": "Continue"
+    },
+    {
+      "type": "text-input",
+      "id": "b-ex-name",
+      "question": "What's her name?",
+      "subtitle": "This stays between us. We never share your data.",
+      "placeholder": "Her name",
+      "validation": {
+        "required": true,
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    {
+      "type": "loading",
+      "id": "b-loading",
+      "heading": "Building your plan",
+      "durationMs": 9000,
+      "socialProof": "870,000+ men have already started",
+      "phases": [
+        {
+          "label": "Analyzing your situation",
+          "durationMs": 3000
+        },
+        {
+          "label": "Evaluating connection patterns",
+          "durationMs": 3000
+        },
+        {
+          "label": "Creating recovery plan",
+          "durationMs": 3000
+        }
+      ],
+      "reviews": [
+        {
+          "text": "I was ready to give up. The plan showed me exactly what I was doing wrong and gave me a clear path forward.",
+          "author": "Mike S.",
+          "rating": 5
+        },
+        {
+          "text": "No fluff, no feel-good nonsense. Just a concrete strategy that actually worked. She reached out after 10 days.",
+          "author": "Alex T.",
+          "rating": 5
+        },
+        {
+          "text": "Wish I'd found this sooner. The daily structure kept me grounded when everything felt like chaos.",
+          "author": "Chris D.",
+          "rating": 4
+        }
+      ]
+    },
+    {
+      "type": "email-capture",
+      "id": "b-email",
+      "heading": "Your plan to get {name} back is ready. Enter your email to receive it.",
+      "placeholder": "Your email",
+      "buttonText": "Get Your Plan",
+      "privacyText": "Your data stays private. By entering your email, you agree to our Terms & Conditions and Privacy Policy."
+    },
+    {
+      "type": "paywall",
+      "id": "b-paywall",
+      "heading": "Your Reconnection Plan Is Ready",
+      "subtitle": "Tailored to your breakup situation",
+      "badge": "BREAKUP RECOVERY",
+      "chartType": "trajectory",
+      "nameKey": "b-ex-name",
+      "metrics": [
+        {
+          "label": "Situation",
+          "value": "Mutual",
+          "color": "#a955ff"
+        },
+        {
+          "label": "Timeline",
+          "value": "4–8 wks"
+        },
+        {
+          "label": "Success",
+          "value": "93%"
+        }
+      ]
+    }
+  ]
+}
